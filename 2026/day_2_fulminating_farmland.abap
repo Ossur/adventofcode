@@ -58,7 +58,7 @@ class zzadventofcode2026 implementation.
         
         " Part 2 is just the length of the string -1 (becuse it starts at the first element times six. 
         " Then subtract 1 for every missing type of " waypoint. 
-        " Just do it in the browser with search and javascript console for the length
+        " Just did it in the browser with search (Ctrl+G) and a calculator
     endcase.
   endmethod.
 
