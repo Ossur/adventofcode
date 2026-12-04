@@ -15,7 +15,7 @@ let count_squares (i, j) =
     && is_tree (i, j + size)
     && is_tree (i + size, j + size)
   in
-  if not @@ is_tree (i, j) then 0
+  if is_tree (i, j) |> not then 0
   else
     let rec do_count size tally =
       if Grid.in_bounds g (i + size, j + size) then
@@ -32,14 +32,14 @@ let count_all_squares (i, j) =
     let i2, j2 as p2 = i1 + di, j1 + dj in
     let i3, j3 as p3 = i2 - dj, j2 + di in
     let i4, j4 as p4 = i3 - di, j3 - dj in
-    let is_out pt = not @@ Grid.in_bounds g pt in
+    let is_out pt = Grid.in_bounds g pt |> not in
 
     if is_out p1 || is_out p2 || is_out p3 || is_out p4 then
       None
     else
       Some (is_tree p1 && is_tree p2 && is_tree p3 && is_tree p4)
   in
-  if not @@ is_tree (i, j) then 0
+  if is_tree (i, j) |> not then 0
   else
     let rec do_count side_vector tally =
       let di, dj = side_vector in
