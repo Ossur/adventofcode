@@ -1,5 +1,5 @@
 module Grid = struct
-  type 'a t = { data : 'a array array; height : int; width : int }
+  type 'a grid = { data : 'a array array; height : int; width : int }
 
   (* Usage example  
      let a_grid = Grid.of_rows some_list_of_lists in  
@@ -18,12 +18,13 @@ module Grid = struct
       failwith "Grid creation failed: Rows are not all the same length";
     { data; height; width }
 
-  let of_lines map_char lines =
+  let of_mapped_strings map_char lines =
     let line_to_row line =
       String.to_seq line |> Seq.map map_char |> List.of_seq
     in
     lines |> List.map line_to_row |> of_rows
 
+  let of_strings = of_mapped_strings (fun c -> c)
   let in_bounds g (i, j) = 0 <= i && i < g.height && 0 <= j && j < g.width
 
   (* ---------- coordinate lists ---------- *)
